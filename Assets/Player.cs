@@ -1,4 +1,3 @@
-using System.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,7 +10,7 @@ public class Player : MonoBehaviour
     action = new PlayerInputAction();
     }
 
-  private void OnEable()
+  private void OnEnable()
     {
     action.Enable();
 
