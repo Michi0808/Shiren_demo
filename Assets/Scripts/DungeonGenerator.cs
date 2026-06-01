@@ -1,8 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class DungeonGenerator : MonoBehaviour
 {
+
+    // wall and floor sprites
+    [SerializeField] private TileBase wallTile;
+    [SerializeField] private TileBase floorTile;
 
     // Set the map size
     [SerializeField] private int mapWidth = 40;
@@ -23,6 +28,10 @@ public class DungeonGenerator : MonoBehaviour
 
     // Store the center points of the rooms
     private readonly List<Vector2Int> roomCenters = new List<Vector2Int>();
+
+    // wall and floor Tilemap
+    [SerializeField] private Tilemap wallTilemap;
+    [SerializeField] private Tilemap floorTilemap;
 
     // Start is called before the first frame update
     void Start()
@@ -47,6 +56,9 @@ public class DungeonGenerator : MonoBehaviour
 
         // Create corridors
         ConnectRoomsInOrder();
+
+        // Display Tiles
+        InstantiateTile();
     }
 
     private void CreateRoom()
@@ -141,6 +153,32 @@ public class DungeonGenerator : MonoBehaviour
         map[to.x, to.y] = 1;
     }
 
+    // Places tiles based on the contents of the map
+    private void InstantiateTile()
+    {
+        // Clear the tilemaps because the map will be regenerated
+        wallTilemap.ClearAllTiles();
+        floorTilemap.ClearAllTiles();
+
+        for (int x = 0; x < mapWidth; x++)
+        {
+            for(int y = 0; y < mapHeight; y++)
+            {
+                Vector3Int pos = new Vector3Int(x, y, 0);
+
+                if (map[x, y] == 1)
+                {
+                    // Place a floor tile
+                    floorTilemap.SetTile(pos, floorTile);
+                }
+                else
+                {
+                    // Place a wall tile
+                    wallTilemap.SetTile(pos, wallTile);
+                }
+            }
+        }
+    }
     public void PrintMapToConsole()
     {
         for(int y = mapHeight - 1; y >= 0; y--)
